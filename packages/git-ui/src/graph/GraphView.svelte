@@ -15,7 +15,7 @@
      or label when an extension offers something for it (`GitExtension.graphDrops`, `./drops.ts`):
      the choices open as a menu at the drop point. -->
 <script lang="ts">
-  import { onMount, tick, untrack } from "svelte";
+  import { onDestroy, onMount, tick, untrack } from "svelte";
 
   import type { GitGraphCommit } from "../types";
   import type { GitActionTarget, GitHintTarget, GraphDragSource, GraphDropTarget } from "../extensions";
@@ -138,7 +138,9 @@
   const rangeSet = $derived(new Set(rangeOids));
   $effect(() => {
     if (onselect) onselect(detailsCommit);
+    host.selected?.(detailsCommit);
   });
+  onDestroy(() => host.selected?.(null));
   const ctx: GraphContext = $derived({ head: data.head, branch: data.branch });
   const lanes = $derived(Math.min(MAX_LANES, Math.max(2, data.maxWidth)));
   const first = $derived(Math.max(0, Math.floor(scrollTop / ROW) - OVERSCAN));

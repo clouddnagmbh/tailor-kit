@@ -295,6 +295,55 @@ pub trait ReviewProvider<A = ()> {
     }
 }
 
+/// A boxed provider is a provider: what [`provider`] returns can be handed on wherever a
+/// `ReviewProvider` is asked for, also through a product's own subtrait of it.
+impl<A, P: ReviewProvider<A> + ?Sized> ReviewProvider<A> for Box<P> {
+    fn repo(&self) -> &ReviewRepo {
+        (**self).repo()
+    }
+    fn list(&self) -> LocalBoxFuture<'_, Result<Vec<PullRequest>, ReviewError>> {
+        (**self).list()
+    }
+    fn get(&self, number: u64) -> LocalBoxFuture<'_, Result<PullRequest, ReviewError>> {
+        (**self).get(number)
+    }
+    fn head_ref(&self, number: u64) -> String {
+        (**self).head_ref(number)
+    }
+    fn comments(
+        &self,
+        number: u64,
+    ) -> LocalBoxFuture<'_, Result<Vec<ReviewComment<A>>, ReviewError>> {
+        (**self).comments(number)
+    }
+    fn comment<'a>(
+        &'a self,
+        pull: &'a PullRequest,
+        comment: &'a NewReviewComment,
+    ) -> LocalBoxFuture<'a, Result<ReviewComment<A>, ReviewError>> {
+        (**self).comment(pull, comment)
+    }
+    fn submit<'a>(
+        &'a self,
+        pull: &'a PullRequest,
+        review: &'a ReviewSubmission,
+    ) -> LocalBoxFuture<'a, Result<(), ReviewError>> {
+        (**self).submit(pull, review)
+    }
+    fn ci<'a>(
+        &'a self,
+        pull: &'a PullRequest,
+    ) -> LocalBoxFuture<'a, Result<CiStatus, ReviewError>> {
+        (**self).ci(pull)
+    }
+    fn create<'a>(
+        &'a self,
+        pull: &'a NewPullRequest,
+    ) -> LocalBoxFuture<'a, Result<PullRequest, ReviewError>> {
+        (**self).create(pull)
+    }
+}
+
 /// The review repository for a remote URL (`https://github.com/acme/orders.git`,
 /// `git@gitlab.com:group/sub/api.git`, or one on a host in `hosts`). `None` for a remote the
 /// app does not know (a local path, another host).
@@ -457,6 +506,29 @@ mod tests {
             Poll::Ready(v) => v,
             Poll::Pending => panic!("the hint is answered at once"),
         }
+    }
+
+    /// A product's own subtrait, as RequestTailor has one (`ReviewProvider<FieldPath>`).
+    trait Product: ReviewProvider<u8> {}
+    impl<P: ReviewProvider<u8> + ?Sized> Product for P {}
+
+    fn product<'t>(transport: &'t Never, repo: &ReviewRepo) -> Box<dyn Product + 't> {
+        Box::new(provider(transport, repo, "t", "ua"))
+    }
+
+    #[test]
+    fn a_boxed_provider_is_a_provider_and_fits_a_products_subtrait() {
+        let repo = ReviewRepo {
+            kind: ReviewKind::Gitea,
+            host: "codeberg.org".into(),
+            api: "https://codeberg.org/api/v1".into(),
+            project: "a/b".into(),
+        };
+        let p = product(&Never, &repo);
+        assert_eq!(p.repo().host, "codeberg.org");
+        assert_eq!(p.head_ref(7), "refs/pull/7/head");
+        let err = ready(p.list()).unwrap_err();
+        assert!(matches!(err, ReviewError::Host(h) if h.contains("codeberg.org (gitea)")));
     }
 
     #[test]

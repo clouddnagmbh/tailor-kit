@@ -17,7 +17,7 @@ import type { GitHostBackend, GitOwnerInfo } from "./api";
 import { withBuiltinFileActions } from "./builtin-actions";
 import type { ProvidedGitExtensions } from "./extensions";
 import { GIT_VIEWS_KEY } from "./views.svelte";
-import type { ContentDiff, MergeState, RepositoryEntry, ReviewRepo, TreeNode } from "./types";
+import type { ContentDiff, GitGraphCommit, MergeState, RepositoryEntry, ReviewRepo, TreeNode } from "./types";
 import type { GitView, GitViews } from "./views.svelte";
 
 /** The parts of the product's name the views print or send. */
@@ -203,6 +203,11 @@ export interface GitHost {
   /** Optional graphics of the views (wave 8); read on every render, so a change takes effect at
    *  once. Absent: the views look as they always did. */
   readonly viz?: GitViz;
+
+  /** Wave 8 follow-up (additive): told which commit a commit graph has selected (`null` when
+   *  none, and when the graph closes), for a product that shows or acts on the selection
+   *  elsewhere (an inspector, a shortcut on "the selected commit"). Absent: nothing is told. */
+  readonly selected?: (commit: GitGraphCommit | null) => void;
 }
 
 /** What the file tree shows of a file or folder: how much it changed lately. */

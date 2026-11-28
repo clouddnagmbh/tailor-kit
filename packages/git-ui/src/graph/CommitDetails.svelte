@@ -9,7 +9,7 @@
 <script lang="ts">
   import type { ContentDiff, GitChangedFile, GitDiff, GitGraphCommit, GitRef } from "../types";
   import type { GitActionTarget } from "../extensions";
-  import { gitActionEntries } from "../extension-git";
+  import { extensionGitActions, gitActionEntries } from "../extension-git";
   import { getGitExtensions } from "../host";
   import ExtensionGitActions from "../ExtensionGitActions.svelte";
   import { fileOwnership, getGitHost } from "../host";
@@ -41,6 +41,10 @@
 
   const host = getGitHost();
   const extensions = getGitExtensions();
+  // An extension's inline action of the same id (a product's own "Blame") is already a button
+  // next to these; the kit's then steps aside instead of showing a second one.
+  const inlineAction = (path: string, id: string): boolean =>
+    extensionGitActions(extensions, { kind: "file", repository, path, rev: commit.oid }).some((r) => r.action.id === id && r.action.inline);
   const repository = $derived(host.activeRepository ?? "");
   const fail = (message: string) => host.notifyError(message);
   /** The side the shown file is compared against: the marked commit, else the first parent. */
@@ -286,10 +290,12 @@
       <div class="diff-head">
         <span class="diff-title">{split(file.path).name}</span>
         <span class="spacer"></span>
-        {#if !file.binary && file.change !== "deleted"}
+        {#if !file.binary && file.change !== "deleted" && !inlineAction(file.path, "blame")}
           <Button size="sm" variant="ghost" icon="file-text" data-testid="graph-file-blame" onclick={() => actions.views.open({ kind: "blame", path: file.path, rev: commit.oid })}>Blame</Button>
         {/if}
-        <Button size="sm" variant="ghost" icon="history" data-testid="graph-file-history" onclick={() => actions.views.open({ kind: "file-history", path: file.path })}>File history</Button>
+        {#if !inlineAction(file.path, "file-history")}
+          <Button size="sm" variant="ghost" icon="history" data-testid="graph-file-history" onclick={() => actions.views.open({ kind: "file-history", path: file.path })}>File history</Button>
+        {/if}
         <ExtensionGitActions target={{ kind: "file", repository, path: file.path, rev: commit.oid }} label="File actions" />
         {#if semanticHere}
           <SegmentedControl

@@ -88,7 +88,7 @@
 //! `write_tree`, `write_commit`), the index operations and signing ([`sign`]).
 
 //!
-//! # Working state (GitTailor wave 2)
+//! # Working state (RepoTailor wave 2)
 //!
 //! [`state`]: the refs ([`Repo::ref_state`]), the working files, the index with its conflict
 //! stages and a merge in progress as objects ([`Repo::capture_working_state`], without
@@ -115,15 +115,15 @@ mod branch;
 mod changelog_commits;
 mod commit;
 mod commit_action;
-/// GitTailor wave 2, strand C: dry runs in memory, accepted exactly as previewed.
+/// RepoTailor wave 2, strand C: dry runs in memory, accepted exactly as previewed.
 mod dry_run;
 /// Wave 12, strand D: `fileLog`.
 mod file_log;
 mod file_tree;
 mod filter;
-/// GitTailor wave 3, strand B: force push with a lease, protected branches.
+/// RepoTailor wave 3, strand B: force push with a lease, protected branches.
 mod force_push;
-/// Wave 2 (GitTailor), strand D: the merge forecast in memory (`Repo::merge_forecast`).
+/// Wave 2 (RepoTailor), strand D: the merge forecast in memory (`Repo::merge_forecast`).
 mod forecast;
 /// Wave 14, strand F: the commit graph (`graph`, `refs`, `changes`, `fileDiff`).
 mod graph;
@@ -152,11 +152,11 @@ mod rewrite_branch;
 /// Wave 15 interface: commit signing and verification hooks for distributions (strand F).
 pub mod sign;
 mod signing;
-/// GitTailor wave 3, strand D: skip-worktree entries (sparse checkout) are kept and respected.
+/// RepoTailor wave 3, strand D: skip-worktree entries (sparse checkout) are kept and respected.
 mod sparse;
 mod ssh;
 mod stash;
-/// Wave 2 of GitTailor: the state of a working tree as objects, and setting it back.
+/// Wave 2 of RepoTailor: the state of a working tree as objects, and setting it back.
 pub mod state;
 mod status;
 mod tags;

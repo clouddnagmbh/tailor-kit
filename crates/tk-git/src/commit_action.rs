@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! `GitAction::Commit` (GitTailor wave 1, strand F): a commit as an action, with a plan, a
+//! `GitAction::Commit` (RepoTailor wave 1, strand F): a commit as an action, with a plan, a
 //! backup ref of the branch and a journal entry, so it can be undone like amend. The commit
 //! itself is [`Repo::commit`] (the files named, as they are on disk) or [`Repo::commit_staged`]
 //! (what the index holds), so the commit scanner, the signer and the merge conclusion are the

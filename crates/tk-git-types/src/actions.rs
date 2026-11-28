@@ -236,7 +236,7 @@ pub enum GitAction {
         summary: String,
     },
 
-    // ---- GitTailor wave 1 (strand F). Additive, as above.
+    // ---- RepoTailor wave 1 (strand F). Additive, as above.
     /// A new commit on the current branch (also the first one of an unborn branch, and the one
     /// that concludes a merge in progress): the current content of `paths` (repository-relative,
     /// leading `/`; new, changed or deleted files) or, with `staged`, what the index holds. The
@@ -250,7 +250,7 @@ pub enum GitAction {
         staged: bool,
     },
 
-    // ---- GitTailor wave 3 (interface commit). Additive, as above; until strands A and B land
+    // ---- RepoTailor wave 3 (interface commit). Additive, as above; until strands A and B land
     // every one plans blocked with `unsupported`.
     /// Strand A: rebase `branch` (`None`: the current one) onto `onto` as picks in memory
     /// ([`crate::rebase`]); the branch moves once at the end (backup ref, journal, undo).
@@ -332,7 +332,7 @@ pub enum GitBlockReason {
     Unsupported,
     /// Since wave 15: it would replace commits that are already on a remote (history of others).
     Published,
-    /// GitTailor wave 3: the branch is protected (the product's patterns, by default `main`,
+    /// RepoTailor wave 3: the branch is protected (the product's patterns, by default `main`,
     /// `master`, `release/*`): no rewrite of its published history and no force push.
     Protected,
 }
@@ -401,13 +401,13 @@ pub struct GitPlan {
     pub undoable: bool,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub merge: Option<GitMergePreview>,
-    /// GitTailor wave 3: the resolved todo of a rebase and how far its in-memory run goes.
+    /// RepoTailor wave 3: the resolved todo of a rebase and how far its in-memory run goes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rebase: Option<crate::rebase::GitRebasePreview>,
     /// It would lose work that no backup covers; the wizard asks once more.
     #[serde(default)]
     pub destructive: bool,
-    /// GitTailor wave 4: the equivalent Git command line(s), one per line, shown with the plan
+    /// RepoTailor wave 4: the equivalent Git command line(s), one per line, shown with the plan
     /// "to learn from". The kit never fills it; a product sets it after planning (empty: the
     /// plan shows none).
     #[serde(default, skip_serializing_if = "Vec::is_empty")]

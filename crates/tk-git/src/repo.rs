@@ -163,10 +163,10 @@ pub struct Repo {
     pub(crate) author: Option<GitIdentity>,
     /// Network actions write a journal entry and can be undone (see [`Repo::with_push_undo`]).
     pub(crate) push_undo: bool,
-    /// GitTailor wave 3: the product allows [`GitAction::ForcePush`](tk_git_types::actions::GitAction::ForcePush)
+    /// RepoTailor wave 3: the product allows [`GitAction::ForcePush`](tk_git_types::actions::GitAction::ForcePush)
     /// (see [`Repo::with_force_push`]).
     pub(crate) force_push: bool,
-    /// GitTailor wave 3: branch patterns (`main`, `release/*`) whose published history is not
+    /// RepoTailor wave 3: branch patterns (`main`, `release/*`) whose published history is not
     /// rewritten and never force-pushed (see [`Repo::with_protected`]).
     pub(crate) protected: Arc<[String]>,
     /// What cleans and smudges files by their `filter` attribute (seam N11); the profile's by
@@ -244,7 +244,7 @@ impl Repo {
     }
 
     /// The whole repository whose work tree contains `path` (any folder in it), scoped to the
-    /// work tree root (seam N3: GitTailor's form); `None` if there is none.
+    /// work tree root (seam N3: RepoTailor's form); `None` if there is none.
     pub fn open_repository(path: &Path, options: &impl AsOptions) -> Result<Option<Self>> {
         let path = canonical(path).ctx("cannot open the folder")?;
         match find_workdir(&path) {
@@ -296,14 +296,14 @@ impl Repo {
         self
     }
 
-    /// GitTailor wave 3, strand B: allows [`GitAction::ForcePush`](tk_git_types::actions::GitAction::ForcePush)
+    /// RepoTailor wave 3, strand B: allows [`GitAction::ForcePush`](tk_git_types::actions::GitAction::ForcePush)
     /// (always with a lease). Off by default: without it the action plans blocked.
     pub fn with_force_push(mut self, on: bool) -> Self {
         self.force_push = on;
         self
     }
 
-    /// GitTailor wave 3, strand B: branches matching one of `patterns` (`main`, `release/*`;
+    /// RepoTailor wave 3, strand B: branches matching one of `patterns` (`main`, `release/*`;
     /// `*` stands for any characters but `/`) are protected: a force push there and a rebase
     /// that replaces their published commits plan blocked with `Protected`. Empty by default.
     pub fn with_protected(mut self, patterns: Vec<String>) -> Self {

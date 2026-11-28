@@ -15,7 +15,7 @@ const drop: GraphDropTarget = {
   position: "above",
 };
 
-describe("graph drops (GitTailor wave 3, strand A)", () => {
+describe("graph drops (RepoTailor wave 3, strand A)", () => {
   it("collects the actions of every extension in order and skips one that fails", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const one: GitExtension = {

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Dry runs of Git actions (GitTailor wave 2, strand C): [`Repo::dry_run`] runs an action in an
+//! Dry runs of Git actions (RepoTailor wave 2, strand C): [`Repo::dry_run`] runs an action in an
 //! object store in memory (gix object memory) and says exactly what it would do: the refs with
 //! the real ids of the new commits, the history as it would be, the files and the conflicts.
 //! Nothing in `.git` and nothing in the working tree changes, not even a loose object.

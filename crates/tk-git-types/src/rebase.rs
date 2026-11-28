@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Rebase as a sequence of picks in memory (GitTailor wave 3, strand A): the types of
+//! Rebase as a sequence of picks in memory (RepoTailor wave 3, strand A): the types of
 //! [`GitAction::Rebase`](crate::actions::GitAction::Rebase) and of a rebase that stopped.
 //!
 //! The engine replays the steps one by one in an in-memory object store (as the dry run does);
@@ -11,7 +11,7 @@
 //! `orig-head`, `git-rebase-todo`, `done`, `msgnum`, `end`, `interactive`, `stopped-sha`, `amend`,
 //! `message`), with the conflict stages in the index and conflict markers in the files, so
 //! `git status` reports "interactive rebase in progress" and `git rebase --continue`/`--abort`
-//! take over just as GitTailor's own continue and abort do; a rebase started with `git rebase`
+//! take over just as RepoTailor's own continue and abort do; a rebase started with `git rebase`
 //! is continued the same way. Commits replayed unchanged on the same parent keep their ids (as
 //! `git rebase` does without `--force-rebase`).
 

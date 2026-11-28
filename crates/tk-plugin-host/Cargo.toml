@@ -1,6 +1,6 @@
 [package]
 name = "tk-plugin-host"
-description = "Tailor Kit: WebAssembly plugin host (wasmi, fuel, memory limit, manifest, permissions, plugin folder) shared by RequestTailor and GitTailor."
+description = "Tailor Kit: WebAssembly plugin host (wasmi, fuel, memory limit, manifest, permissions, plugin folder) shared by RequestTailor and RepoTailor."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

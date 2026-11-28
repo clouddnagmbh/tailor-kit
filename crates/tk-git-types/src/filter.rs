@@ -3,7 +3,7 @@
 
 //! Content filters (seam N11): what `filter=<name>` in `.gitattributes` does to a file between
 //! the working tree and the object store, in place of Git's `filter.<name>.clean`/`.smudge`
-//! programs (GitTailor wave 3, strand E: Git LFS without `git-lfs`).
+//! programs (RepoTailor wave 3, strand E: Git LFS without `git-lfs`).
 //!
 //! The Git core asks the product's [`ContentFilter`] for every path whose `filter` attribute it
 //! [handles](ContentFilter::handles):

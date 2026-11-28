@@ -1,7 +1,7 @@
 # Tailor Kit
 
 Shared Rust crates and Svelte packages of [RequestTailor](https://github.com/clouddnagmbh/requesttailor)
-and GitTailor. Apache-2.0. The products include it as the Git submodule `kit/` on a tag; a product
+and RepoTailor. Apache-2.0. The products include it as the Git submodule `kit/` on a tag; a product
 never changes `kit/` directly: change the kit, tag it, raise the submodule pointer.
 
 | Path | What |

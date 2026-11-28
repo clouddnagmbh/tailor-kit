@@ -1,6 +1,6 @@
 [package]
 name = "tk-scan"
-description = "Tailor Kit: text secret scanner shared by RequestTailor and GitTailor (no I/O)."
+description = "Tailor Kit: text secret scanner shared by RequestTailor and RepoTailor (no I/O)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

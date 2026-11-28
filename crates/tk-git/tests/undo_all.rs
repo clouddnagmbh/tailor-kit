@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Undo for every action (GitTailor wave 2, strand B, gate point B-2): every `GitAction`
+//! Undo for every action (RepoTailor wave 2, strand B, gate point B-2): every `GitAction`
 //! variant plans `undoable = true` once it is not blocked (the network actions fetch, push,
 //! publish and push-tag where the product opts in with `Repo::with_push_undo`), fetch and
 //! push-tag are taken back, and an action plus its undo leaves the index as it was (staged
@@ -56,7 +56,7 @@ fn tag(a: &GitAction) -> &'static str {
     }
 }
 
-/// The variants with a case below. Force-push (GitTailor wave 3) plans blocked until strand B
+/// The variants with a case below. Force-push (RepoTailor wave 3) plans blocked until strand B
 /// lands; it adds its case and raises this number.
 const ALL: usize = 33;
 

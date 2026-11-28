@@ -12,7 +12,7 @@
 //!
 //! - the [`Abi`]: name of the manifest section, of the three exports and of the one host
 //!   import (RequestTailor: section `rt-plugin`, `rt_alloc`/`rt_dealloc`/`rt_call`, import
-//!   `rt.host`; GitTailor: `gt-plugin`, `gt_*`, `gt.host`);
+//!   `rt.host`; RepoTailor: `rpt-plugin`, `rpt_*`, `rpt.host`);
 //! - the manifest type ([`PluginManifest`]) and the JSON messages of its API;
 //! - the host calls: a plugin writes a request to `<module>.<function>`, the host answers
 //!   through [`HostCalls`] (synchronous) or by stepping [`Run`] (asynchronous).

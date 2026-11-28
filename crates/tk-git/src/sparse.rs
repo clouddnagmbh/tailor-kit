@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Skip-worktree entries (a sparse checkout, GitTailor wave 3): Git keeps them in the index with
+//! Skip-worktree entries (a sparse checkout, RepoTailor wave 3): Git keeps them in the index with
 //! the flag `skip-worktree` and treats them as unchanged, whatever the working tree holds at
 //! their path (usually nothing). The kit does the same everywhere it reads the working tree
 //! ([`assumed`], used by the probe), keeps the flag when it rebuilds the index ([`keep`]), and

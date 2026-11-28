@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! The network boundary shared by RequestTailor and GitTailor (seam N4).
+//! The network boundary shared by RequestTailor and RepoTailor (seam N4).
 //!
 //! - [`transport`]: the wire boundary (`Transport`, `HttpRequest`, `Response`, `collect`), the
 //!   native stack (`transport::native`, not on wasm32) and the browser's `fetch`

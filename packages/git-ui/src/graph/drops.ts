@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-// Drops in the commit graph (since tailor-kit 0.3, GitTailor wave 3, strand A): what an
+// Drops in the commit graph (since tailor-kit 0.3, RepoTailor wave 3, strand A): what an
 // extension offers when a commit row or a branch label is dragged onto another row or label
 // (`GitExtension.graphDrops`). The graph accepts a drop only when an extension offers an action
 // and shows the choices in a menu at the drop point; the actions plan before they run. Kept

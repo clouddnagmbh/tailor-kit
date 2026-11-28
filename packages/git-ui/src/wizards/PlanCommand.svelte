@@ -1,6 +1,6 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <!-- Copyright 2026 The Tailor Kit Authors -->
-<!-- GitTailor wave 4: the Git command a plan equals (`GitPlan.command`), copyable. Shows nothing
+<!-- RepoTailor wave 4: the Git command a plan equals (`GitPlan.command`), copyable. Shows nothing
      when the product set no command. -->
 <script lang="ts">
   import type { GitPlan } from "../types";

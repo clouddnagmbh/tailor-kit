@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! The content filter seam (N11, GitTailor wave 3 E-1): a product's `ContentFilter` cleans and
+//! The content filter seam (N11, RepoTailor wave 3 E-1): a product's `ContentFilter` cleans and
 //! smudges the files whose `filter` attribute it handles when the core commits, checks out,
 //! reads a blob, computes the status and captures or restores a snapshot; Git's driver for that
 //! name is not run; without a filter (or for other names) every byte is as before.

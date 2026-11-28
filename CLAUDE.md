@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Tailor Kit ist der gemeinsame Code von RequestTailor und GitTailor (Rust-Crates `tk-*`, Svelte-Pakete `@tailor-kit/*`), Apache 2.0, öffentlich. Die Produkte binden das Kit als Submodul `kit/` auf einem Tag ein.
+Tailor Kit ist der gemeinsame Code von RequestTailor und RepoTailor (Rust-Crates `tk-*`, Svelte-Pakete `@tailor-kit/*`), Apache 2.0, öffentlich. Die Produkte binden das Kit als Submodul `kit/` auf einem Tag ein.
 
 ## Regeln
 

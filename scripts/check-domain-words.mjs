@@ -2,7 +2,7 @@
 // Copyright 2026 The Tailor Kit Authors
 
 // Gate T2 of the tailor-kit extraction: no product words in the shared code.
-// The kit (crates/tk-*, packages/*) serves RequestTailor and GitTailor, so it must not
+// The kit (crates/tk-*, packages/*) serves RequestTailor and RepoTailor, so it must not
 // know what a "collection" is. Provenance comments ("Moved from RequestTailor's
 // CollectionDiff ...") are allowed; code, strings, identifiers, JSON and TOML values are not.
 //

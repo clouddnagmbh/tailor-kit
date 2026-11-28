@@ -9,7 +9,7 @@
 //! own, or for a rebase the one it started from). Files Git does not know (not in the index)
 //! stay. The working files before are kept under a backup ref. Undo brings them back, the
 //! index with its conflict stages and the merge (cherry-pick, revert) or the interactive
-//! rebase (`rebase-merge/`, kept in the journal since GitTailor wave 3) in progress; a rebase of
+//! rebase (`rebase-merge/`, kept in the journal since RepoTailor wave 3) in progress; a rebase of
 //! the older `rebase-apply` backend comes back as plain changes only.
 
 use std::collections::BTreeSet;

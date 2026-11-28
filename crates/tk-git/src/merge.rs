@@ -213,7 +213,7 @@ impl Repo {
     }
 
     /// [`Repo::compute_merge`], with `renames`: rename tracking as `git merge`'s ort strategy
-    /// does it (GitTailor wave 3: the rebase, compared with `git rebase`).
+    /// does it (RepoTailor wave 3: the rebase, compared with `git rebase`).
     pub(crate) fn compute_merge_with<'r>(
         &self,
         repo: &'r gix::Repository,
@@ -472,7 +472,7 @@ impl Repo {
         Ok(out)
     }
 
-    /// The working tree and index part of [`Repo::apply_merge`] (GitTailor wave 3: also the
+    /// The working tree and index part of [`Repo::apply_merge`] (RepoTailor wave 3: also the
     /// rebase's stop): writes the merged tree to the working files (markers or field comments
     /// in conflicted files) and returns it with the new index (conflict stages for what
     /// conflicts) and whether anything conflicts. The index is not written yet.

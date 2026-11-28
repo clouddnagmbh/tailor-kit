@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! The AI layer shared by RequestTailor and GitTailor (seam N5). Provenance: extracted from
+//! The AI layer shared by RequestTailor and RepoTailor (seam N5). Provenance: extracted from
 //! RequestTailor's `rt-app` `ai` module (waves 8 and 16).
 //!
 //! Off until the user configures a provider; no provider is built in or preferred. The kit

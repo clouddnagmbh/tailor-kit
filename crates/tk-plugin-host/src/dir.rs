@@ -6,7 +6,7 @@
 //! (`<id>.wasm` files) and the state file that records which are on.
 //!
 //! The product chooses the folder and the state file (RequestTailor keeps both in its data
-//! folder, GitTailor the folder in `<config>/plugins/` and the state in `<config>/plugins.json`).
+//! folder, RepoTailor the folder in `<config>/plugins/` and the state in `<config>/plugins.json`).
 //! Inside the folder:
 //!
 //! - `<id>.wasm`: an installed module, unchanged;

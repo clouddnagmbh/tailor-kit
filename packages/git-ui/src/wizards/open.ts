@@ -59,9 +59,9 @@ const TITLES: Record<GitWizardKind, string> = {
   "restore-branch": "Bring back a branch",
   "restore-files": "Restore files",
   rewrite: "Rewrite history",
-  // GitTailor wave 1 (strand F).
+  // RepoTailor wave 1 (strand F).
   commit: "Commit",
-  // GitTailor wave 3 (strands A and B; the wizards' fields come with the strands).
+  // RepoTailor wave 3 (strands A and B; the wizards' fields come with the strands).
   rebase: "Rebase",
   "rebase-continue": "Continue rebase",
   "rebase-skip": "Skip this commit",

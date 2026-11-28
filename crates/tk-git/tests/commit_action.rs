@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! `GitAction::Commit` (GitTailor wave 1, strand F, gate point F-1): a commit runs through plan
+//! `GitAction::Commit` (RepoTailor wave 1, strand F, gate point F-1): a commit runs through plan
 //! and apply with a backup ref and a journal entry; undo moves the branch back and keeps the
 //! files. Also the two repository options that strand needs: `with_author` (a product's chosen
 //! identity wins over the Git configuration) and `with_push_undo` (push and publish can be

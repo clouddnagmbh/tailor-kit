@@ -5,7 +5,7 @@
 //! it runs the requested service (`git upload-pack`, `git receive-pack`) of the installed `git`
 //! on this machine and hands back its standard streams, which is what an SSH server does after
 //! authentication. Skipped without `git`; the code under test never runs it. The product's
-//! russh connector is tested against a real SSH server in GitTailor (`gt-ssh`).
+//! russh connector is tested against a real SSH server in RepoTailor (`rpt-ssh`).
 
 mod common;
 
@@ -251,7 +251,7 @@ fn errors_of_the_connector_reach_the_caller_and_no_connector_is_unsupported() {
     assert!(!parent.path().join("b").exists());
 }
 
-/// The undo of a push (GitTailor wave 1, `Repo::with_push_undo`) over SSH: the branch on the
+/// The undo of a push (RepoTailor wave 1, `Repo::with_push_undo`) over SSH: the branch on the
 /// server goes back with a lease, and only while nobody pushed on top.
 #[test]
 fn a_push_over_ssh_is_undone_with_a_lease() {

@@ -18,7 +18,7 @@
 /// The names of one product's ABI.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Abi {
-    /// Custom section that carries the manifest (`rt-plugin`, `gt-plugin`).
+    /// Custom section that carries the manifest (`rt-plugin`, `rpt-plugin`).
     pub manifest_section: &'static str,
     pub alloc: &'static str,
     pub dealloc: &'static str,

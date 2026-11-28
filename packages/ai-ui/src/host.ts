@@ -12,7 +12,7 @@ import type { AiPolicy, AiProviderKind, AiSettings } from "./types";
 
 /** The parts of the product's wording the AI dialogs print. */
 export interface AiBrand {
-  /** "RequestTailor", "GitTailor": names the product in the settings dialog. */
+  /** "RequestTailor", "RepoTailor": names the product in the settings dialog. */
   productName: string;
   /** The command of the local companion the web app needs for providers that refuse browser
    *  calls (`rt agent`); `null` for a product without one. */

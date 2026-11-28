@@ -13,7 +13,7 @@
 //! [`graph::GitChangedFile`] and [`files::GitWorkingFile`] through their type parameter
 //! (flattened after the core's fields, [`NoExtra`] by default).
 //!
-//! Seam N7 (GitTailor implementation guide): the Git core reports [`GitError`], never a
+//! Seam N7 (RepoTailor implementation guide): the Git core reports [`GitError`], never a
 //! product's own error type. Each product converts it into its own (`From<GitError>` for the
 //! product's error).
 //!

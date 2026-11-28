@@ -55,7 +55,7 @@ impl RefNamespace {
         Self { name, reads }
     }
 
-    /// The name, e.g. `gittailor`.
+    /// The name, e.g. `repotailor`.
     pub const fn name(&self) -> &'static str {
         self.name
     }
@@ -148,7 +148,7 @@ mod tests {
 
     #[test]
     fn names_are_one_safe_component() {
-        for ok in ["gittailor", "tool-2"] {
+        for ok in ["repotailor", "tool-2"] {
             assert!(valid(ok), "{ok}");
         }
         for bad in ["", "-x", "Tool", "a/b", "a.b", "a b", "ä"] {

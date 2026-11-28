@@ -1,6 +1,6 @@
 [package]
 name = "tk-ai"
-description = "Tailor Kit: AI providers, masking, profiles, the call runtime and the context seam shared by RequestTailor and GitTailor."
+description = "Tailor Kit: AI providers, masking, profiles, the call runtime and the context seam shared by RequestTailor and RepoTailor."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

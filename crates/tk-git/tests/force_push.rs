@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! GitTailor wave 3, strand B: `GitAction::ForcePush` is a lease (B-1), with
+//! RepoTailor wave 3, strand B: `GitAction::ForcePush` is a lease (B-1), with
 //! `--force-if-includes` (B-2), a backup of the overwritten remote tip and an undo with a lease
 //! (B-3), and it is refused on protected branches and without `Repo::with_force_push` (B-4).
 //! Every case runs twice from the same state: once through the kit, once through real `git push

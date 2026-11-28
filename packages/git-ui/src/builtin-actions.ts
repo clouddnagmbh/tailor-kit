@@ -3,7 +3,7 @@
 
 // "Blame" and "File history" as actions on file targets (file tree, file view, changes list,
 // commit file lists), offered by the kit itself. They are independent of `GitHost.content`: a
-// product without files of its own (GitTailor) gets them without writing an extension. With
+// product without files of its own (RepoTailor) gets them without writing an extension. With
 // `content` the views behave as before and the palette entries ("Git: Blame this request") stay
 // the way to blame the active file.
 //

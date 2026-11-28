@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Undo for everything (GitTailor wave 2, strand B): changes that are no `GitAction` (staging,
+//! Undo for everything (RepoTailor wave 2, strand B): changes that are no `GitAction` (staging,
 //! taking lines back, resolving a conflict) get a journal entry too ([`Repo::record`]), an undo
 //! can itself be undone (the redo, [`Repo::undo_recorded`]), and any entry says whether it can
 //! still be undone ([`Repo::action`]).

@@ -22,7 +22,7 @@ import type { GitView, GitViews } from "./views.svelte";
 
 /** The parts of the product's name the views print or send. */
 export interface GitBrand {
-  /** "RequestTailor", "GitTailor": in warnings and wording that names the product. */
+  /** "RequestTailor", "RepoTailor": in warnings and wording that names the product. */
   productName: string;
   /** Drag and drop type of a commit dragged from the graph. */
   commitMime: string;

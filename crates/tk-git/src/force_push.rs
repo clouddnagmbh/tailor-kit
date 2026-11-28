@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! GitTailor wave 3, strand B: [`GitAction::ForcePush`], a force push that is always a lease,
+//! RepoTailor wave 3, strand B: [`GitAction::ForcePush`], a force push that is always a lease,
 //! and the protected branches of a product ([`Repo::with_protected`]).
 //!
 //! A force push replaces the branch on the remote only

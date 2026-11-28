@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Rebase as picks in memory (GitTailor wave 3, strand A): [`GitAction::Rebase`],
+//! Rebase as picks in memory (RepoTailor wave 3, strand A): [`GitAction::Rebase`],
 //! [`GitAction::RebaseContinue`], [`GitAction::RebaseSkip`], [`GitAction::PullRebase`] and the
 //! state of a stopped rebase in `.git/rebase-merge/` ([`Repo::rebase_state`]). Types and rules:
 //! [`tk_git_types::rebase`].
@@ -952,7 +952,7 @@ impl Repo {
             .unwrap_or_default()
     }
 
-    /// The rebase in progress (GitTailor's or one `git rebase` started), read from
+    /// The rebase in progress (RepoTailor's or one `git rebase` started), read from
     /// `.git/rebase-merge/`; `None` when there is none.
     pub fn rebase_state(&self) -> Result<Option<GitRebaseState>> {
         let whole = self.whole()?;

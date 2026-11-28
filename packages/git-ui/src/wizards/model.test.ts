@@ -148,7 +148,7 @@ describe("wave 15 wizards (strand D)", () => {
   });
 });
 
-describe("the Git command of a plan (GitTailor wave 4)", () => {
+describe("the Git command of a plan (RepoTailor wave 4)", () => {
   it("shows the command lines as one copyable text", () => {
     expect(planCommand(plan({ command: ["git switch -c feature main"] }))).toBe("git switch -c feature main");
     expect(planCommand(plan({ command: ["git fetch origin", "git merge origin/main"] }))).toBe("git fetch origin\ngit merge origin/main");

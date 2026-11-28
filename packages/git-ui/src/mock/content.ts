@@ -4,7 +4,7 @@
 // What the mock Git leaves to the product: what a file is (`MockContent`: how it reads as text,
 // when two are the same, how three versions merge) and the fixtures (`MockFixtures`: the demo
 // repository, the scenarios, the words of the product). The defaults here are plain text files,
-// so a product without a model of its own (GitTailor) gets a working mock with no more code;
+// so a product without a model of its own (RepoTailor) gets a working mock with no more code;
 // RequestTailor binds request specs (`apps/ui/src/commands/mock-git-content.ts`).
 
 import type { Core } from "./actions";
@@ -249,8 +249,8 @@ const TEXT_EDITS: MockScenarioEdits<string> = {
 export const textFixtures: MockFixtures<string> = {
   scope: "repository",
   fileNoun: "file",
-  refNamespace: "gittailor",
-  author: "GitTailor",
+  refNamespace: "repotailor",
+  author: "RepoTailor",
   semantic: () => false,
   repository: "mock://demo",
   initialMessage: "Initial commit",

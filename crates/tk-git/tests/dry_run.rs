@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Dry runs (GitTailor wave 2, strand C): `Repo::dry_run` leaves `.git` and the working tree
+//! Dry runs (RepoTailor wave 2, strand C): `Repo::dry_run` leaves `.git` and the working tree
 //! byte for byte as they are (not even a loose object), names the refs with the real ids of the
 //! result, the files and the conflicts; `Repo::accept_dry_run` gives exactly the preview (same
 //! commit ids, refs, files) with a backup and a journal entry that `Repo::undo` takes back, and is

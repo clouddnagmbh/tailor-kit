@@ -108,7 +108,7 @@ export type GitActionTarget =
   /** A conflicted file during a merge, cherry-pick, revert or rebase. */
   | { kind: "conflict"; repository: string; path: string };
 
-/** What is dragged in the commit graph (since tailor-kit 0.3, GitTailor wave 3): a commit row,
+/** What is dragged in the commit graph (since tailor-kit 0.3, RepoTailor wave 3): a commit row,
  *  or the label of a branch or tag on a row (`ref` is `GitRef.full`, `commit` the row's). */
 export type GraphDragSource =
   | { kind: "commit"; commit: string }

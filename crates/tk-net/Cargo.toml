@@ -1,6 +1,6 @@
 [package]
 name = "tk-net"
-description = "Tailor Kit: the network boundary (HTTP transport, native stack, browser fetch, session types) shared by RequestTailor and GitTailor."
+description = "Tailor Kit: the network boundary (HTTP transport, native stack, browser fetch, session types) shared by RequestTailor and RepoTailor."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -364,10 +364,10 @@ export type GitAction =
   | { action: "restore-branch"; name: string; target: string }
   | { action: "restore-files"; rev: string; paths: string[] }
   | { action: "rewrite"; branch: string; tip: string; summary: string }
-  // GitTailor wave 1 (strand F): a commit with plan, backup and undo (`paths`: the current
+  // RepoTailor wave 1 (strand F): a commit with plan, backup and undo (`paths`: the current
   // content of these files; `staged`: what the index holds).
   | { action: "commit"; message: string; paths?: string[]; staged?: boolean }
-  // GitTailor wave 3 (interface commit; planned blocked `unsupported` until strands A and B):
+  // RepoTailor wave 3 (interface commit; planned blocked `unsupported` until strands A and B):
   // rebase as picks in memory, its continue and skip (stopping is `abort`), pull with rebase,
   // and push with a lease (`expect`: the remote tip the user saw).
   | {
@@ -447,7 +447,7 @@ export type GitBlockReason =
   | "unsupported"
   /** Wave 15: it would replace commits that are already on a remote. */
   | "published"
-  /** GitTailor wave 3: a protected branch (no rewrite of its published history, no force push). */
+  /** RepoTailor wave 3: a protected branch (no rewrite of its published history, no force push). */
   | "protected";
 
 export interface GitBlock {
@@ -485,10 +485,10 @@ export interface GitPlan {
   backup: boolean;
   undoable: boolean;
   merge?: GitMergePreview;
-  /** GitTailor wave 3: the rebase's resolved todo and how far it goes. */
+  /** RepoTailor wave 3: the rebase's resolved todo and how far it goes. */
   rebase?: GitRebasePreview;
   destructive: boolean;
-  /** GitTailor wave 4: the equivalent Git command line(s), set by the product; the kit never
+  /** RepoTailor wave 4: the equivalent Git command line(s), set by the product; the kit never
    *  fills it. */
   command?: string[];
   warnings?: string[];

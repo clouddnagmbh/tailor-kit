@@ -1,6 +1,6 @@
 [package]
 name = "tk-secrets"
-description = "Tailor Kit: secret storage (trait and OS keychain) shared by RequestTailor and GitTailor."
+description = "Tailor Kit: secret storage (trait and OS keychain) shared by RequestTailor and RepoTailor."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

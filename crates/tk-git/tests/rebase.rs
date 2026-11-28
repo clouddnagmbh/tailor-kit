@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 The Tailor Kit Authors
 
-//! Rebase as picks in memory (GitTailor wave 3, strand A, gate point A-1 on the kit side): the
+//! Rebase as picks in memory (RepoTailor wave 3, strand A, gate point A-1 on the kit side): the
 //! plan reads only and previews the replay, the run gives the trees, messages and authors
 //! `git rebase -i --empty=drop` gives (real `git` is the witness, in copies of the same
 //! repository), commits replayed unchanged keep their ids, a step that stops leaves the

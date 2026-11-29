@@ -244,7 +244,13 @@ fn mailmap_file_and_blob_in_the_config_map_like_git() {
         "Fay Mapped <fay@x.example> <fay@old.example>\nProper Ann <ann@old.example>\n",
     )
     .unwrap();
-    append_config(dir, &format!("[mailmap]\n\tfile = {}\n", file.display()));
+    append_config(
+        dir,
+        &format!(
+            "[mailmap]\n\tfile = {}\n",
+            file.display().to_string().replace('\\', "/")
+        ),
+    );
     check_all(dir);
     assert!(
         expected_log(dir)

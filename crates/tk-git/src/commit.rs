@@ -42,14 +42,16 @@ pub fn signature(identity: &GitIdentity) -> gix::actor::Signature {
 }
 
 /// `GitCommit` of a commit in `repo`.
-pub fn describe(repo: &gix::Repository, id: ObjectId) -> Result<GitCommit> {
-    let commit = repo.find_commit(id).ctx("cannot read a commit")?;
+///
+/// The author name is the one shown, mapped through the repository's `.mailmap`.
+pub fn describe(repo: &Repo, id: ObjectId) -> Result<GitCommit> {
+    let commit = repo.repo.find_commit(id).ctx("cannot read a commit")?;
     let decoded = commit.decode().ctx("cannot read a commit")?;
     let author = decoded.author().ctx("cannot read a commit")?;
     Ok(GitCommit {
         oid: id.to_string(),
         summary: decoded.message().summary().to_str_lossy().into_owned(),
-        author: author.name.to_str_lossy().into_owned(),
+        author: repo.shown(author).0,
         time: author.seconds(),
     })
 }
@@ -184,7 +186,7 @@ impl Repo {
         if underway {
             self.clear_merge_state()?;
         }
-        describe(&self.repo, id)
+        describe(self, id)
     }
 
     /// Tree of the index's unconflicted entries.
@@ -217,7 +219,7 @@ impl Repo {
         let mut out = Vec::new();
         for info in walk.take(limit as usize) {
             let info = info.ctx("cannot walk the history")?;
-            out.push(describe(&self.repo, info.id)?);
+            out.push(describe(self, info.id)?);
         }
         Ok(out)
     }

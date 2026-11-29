@@ -20,6 +20,7 @@ gix = { version = "0.90", default-features = false, features = [
   "merge",
   "excludes",
   "attributes",
+  "mailmap",
   "credentials",
   "blocking-http-transport-reqwest",
 ] }

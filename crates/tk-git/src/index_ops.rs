@@ -490,6 +490,6 @@ impl Repo {
         if underway {
             self.clear_merge_state()?;
         }
-        describe(&self.repo, id)
+        describe(self, id)
     }
 }

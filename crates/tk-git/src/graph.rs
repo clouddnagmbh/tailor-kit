@@ -335,14 +335,15 @@ impl Repo {
         let commit = self.repo.find_commit(id).ctx("cannot read a commit")?;
         let decoded = commit.decode().ctx("cannot read a commit")?;
         let author = decoded.author().ctx("cannot read a commit")?;
+        let (name, email) = self.shown(author);
         Ok((
             GitCommit {
                 oid: id.to_string(),
                 summary: decoded.message().summary().to_str_lossy().into_owned(),
-                author: author.name.to_str_lossy().into_owned(),
+                author: name,
                 time: author.seconds(),
             },
-            author.email.to_str_lossy().into_owned(),
+            email,
             crate::signing::has_signature(&decoded),
         ))
     }

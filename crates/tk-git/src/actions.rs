@@ -494,7 +494,7 @@ impl Repo {
 
     /// First line of a commit's message.
     pub(crate) fn subject(&self, id: ObjectId) -> String {
-        crate::commit::describe(&self.repo, id)
+        crate::commit::describe(self, id)
             .map(|c| c.summary)
             .unwrap_or_default()
     }
@@ -523,7 +523,7 @@ impl Repo {
         let mut out = Vec::new();
         for info in walk.take(limit) {
             let info = info.ctx("cannot walk the history")?;
-            out.push(crate::commit::describe(&self.repo, info.id)?);
+            out.push(crate::commit::describe(self, info.id)?);
         }
         Ok(out)
     }

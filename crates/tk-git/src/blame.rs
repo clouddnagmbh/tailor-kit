@@ -247,7 +247,7 @@ impl Repo {
                 let commit = match commits.get(&id) {
                     Some(c) => c.clone(),
                     None => {
-                        let c = describe(&self.repo, id)?;
+                        let c = describe(self, id)?;
                         commits.insert(id, c.clone());
                         c
                     }

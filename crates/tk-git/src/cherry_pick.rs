@@ -116,7 +116,7 @@ impl Repo {
         p.files = files.iter().map(|f| f.path.clone()).collect();
         p.merge = Some(GitMergePreview {
             fast_forward: false,
-            commits: vec![crate::commit::describe(&self.repo, oid)?],
+            commits: vec![crate::commit::describe(self, oid)?],
             files,
         });
         p.refs.push(GitRefMove {

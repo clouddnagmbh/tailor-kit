@@ -54,7 +54,7 @@ impl Repo {
                 new: new.to_string(),
                 message: line.message.to_str_lossy().trim().to_owned(),
                 time: line.signature.time.seconds,
-                commit: describe(&self.repo, new).ok(),
+                commit: describe(self, new).ok(),
             });
         }
         Ok(out)

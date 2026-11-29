@@ -109,6 +109,7 @@ pub mod credentials;
 pub mod http;
 pub mod identity;
 pub mod local;
+mod mailmap;
 
 mod blob;
 mod branch;

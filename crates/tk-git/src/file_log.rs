@@ -123,7 +123,7 @@ impl Repo {
             }
             if let Some((change, from)) = change {
                 out.push(GitFileCommit {
-                    commit: describe(&self.repo, info.id)?,
+                    commit: describe(self, info.id)?,
                     path: here_path,
                     change,
                     from,

@@ -24,11 +24,13 @@ use crate::merge::{MergeKind, ThreeWay};
 use crate::repo::Repo;
 use crate::util::{Context, Result, fail, flatten};
 
-fn to_signature(s: gix::actor::SignatureRef<'_>) -> Result<GitSignature> {
+/// A signature as shown: name and email mapped through the repository's `.mailmap`.
+fn to_signature(repo: &Repo, s: gix::actor::SignatureRef<'_>) -> Result<GitSignature> {
     let time = s.time().ctx("cannot read a commit")?;
+    let (name, email) = repo.shown(s);
     Ok(GitSignature {
-        name: s.name.to_str_lossy().into_owned(),
-        email: s.email.to_str_lossy().into_owned(),
+        name,
+        email,
         time: time.seconds,
         offset: time.offset / 60,
     })
@@ -54,8 +56,8 @@ impl Repo {
             tree: commit.tree_id().ctx("cannot read a commit")?.to_string(),
             parents: commit.parent_ids().map(|p| p.to_string()).collect(),
             message: decoded.message.to_str_lossy().into_owned(),
-            author: to_signature(decoded.author().ctx("cannot read a commit")?)?,
-            committer: to_signature(decoded.committer().ctx("cannot read a commit")?)?,
+            author: to_signature(self, decoded.author().ctx("cannot read a commit")?)?,
+            committer: to_signature(self, decoded.committer().ctx("cannot read a commit")?)?,
             signed,
         })
     }

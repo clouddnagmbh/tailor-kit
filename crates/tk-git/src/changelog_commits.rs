@@ -39,7 +39,7 @@ impl Repo {
             out.push(CommitMessage {
                 oid: info.id.to_string(),
                 message: decoded.message.to_string(),
-                author: author.name.to_string(),
+                author: self.shown(author).0,
             });
         }
         Ok(out)

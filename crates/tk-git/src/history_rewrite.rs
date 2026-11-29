@@ -336,7 +336,7 @@ impl Repo {
                 files.push((rel, blob_id));
             }
             let commit_parents = parents[id].iter().map(ObjectId::to_string).collect();
-            visitor.commit(describe(&self.repo, *id)?, commit_parents, files);
+            visitor.commit(describe(self, *id)?, commit_parents, files);
             let walked = u32::try_from(n + 1).unwrap_or(u32::MAX);
             if walked % PROGRESS_EVERY == 0 || walked == total {
                 progress(walked, total);

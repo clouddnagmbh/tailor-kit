@@ -116,6 +116,6 @@ impl Repo {
             tree,
             vec![parent],
         )?;
-        describe(&self.repo, id)
+        describe(self, id)
     }
 }

@@ -236,9 +236,12 @@ impl Repo {
                 matched.push(GitHistoryField::Message);
             }
             if let Some(a) = &author {
-                let text = format!("{} <{}>", who.name.to_str_lossy(), who.email.to_str_lossy())
+                // Either the identity as written or as shown (mapped through `.mailmap`) matches.
+                let (name, email) = self.shown(who);
+                let raw = format!("{} <{}>", who.name.to_str_lossy(), who.email.to_str_lossy())
                     .to_lowercase();
-                if !text.contains(a) {
+                let mapped = format!("{name} <{email}>").to_lowercase();
+                if !raw.contains(a) && !mapped.contains(a) {
                     continue;
                 }
                 matched.push(GitHistoryField::Author);

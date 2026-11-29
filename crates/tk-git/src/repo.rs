@@ -172,6 +172,8 @@ pub struct Repo {
     /// What cleans and smudges files by their `filter` attribute (seam N11); the profile's by
     /// default, `None`: Git's own filters only.
     pub(crate) filter: Option<Arc<dyn ContentFilter>>,
+    /// The repository's `.mailmap`, read on first use (see the `mailmap` module): display only.
+    pub(crate) mailmap: std::sync::OnceLock<gix::mailmap::Snapshot>,
 }
 
 /// The folder at or above `start` that holds a `.git` (folder, or file for linked work trees).
@@ -240,6 +242,7 @@ impl Repo {
             force_push: false,
             protected: Arc::from(Vec::new()),
             filter: profile.filter,
+            mailmap: std::sync::OnceLock::new(),
         }))
     }
 
@@ -569,6 +572,7 @@ impl Repo {
             force_push: self.force_push,
             protected: self.protected.clone(),
             filter: self.filter.clone(),
+            mailmap: std::sync::OnceLock::new(),
         })
     }
 

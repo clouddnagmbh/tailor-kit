@@ -132,7 +132,7 @@ impl Repo {
         let mut out = Vec::new();
         for info in walk.take(limit as usize) {
             let info = info.ctx("cannot walk the history")?;
-            out.push(describe(&self.repo, info.id)?);
+            out.push(describe(self, info.id)?);
         }
         Ok(out)
     }
